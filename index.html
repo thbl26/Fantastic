@@ -235,10 +235,15 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
 function logo(i,big=false){
  const name=teams[i][0],domain=teams[i][1];
  const initials=name.split(" ").map(w=>w[0]).join("").slice(0,3).toUpperCase();
- const specialLogos={
-  "Atlanta United":"https://images.fotmob.com/image_resources/logo/teamlogo/773958.png",
-  "Olympique Lyon":"https://images.fotmob.com/image_resources/logo/teamlogo/9748.png"
- };
+ const specialLogos = {
+  "Atlanta United": "https://images.fotmob.com/image_resources/logo/teamlogo/773958.png",
+  "Olympique Lyon": "https://images.fotmob.com/image_resources/logo/teamlogo/9748.png",
+  "Botafogo": "https://a.espncdn.com/i/teamlogos/soccer/500/6086.png",
+  "Aldosivi": "https://a.espncdn.com/i/teamlogos/soccer/500/7084.png",
+  "FC Santos": "https://a.espncdn.com/i/teamlogos/soccer/500/2674.png",
+  "Cruzeiro EC": "https://a.espncdn.com/i/teamlogos/soccer/500/2022.png",
+  "Corinthians": "https://a.espncdn.com/i/teamlogos/soccer/500/874.png"
+};
  const url=specialLogos[name]||"https://www.google.com/s2/favicons?domain="+encodeURIComponent(domain)+"&sz=128";
  return `<span class="logoWrap"><img class="logo ${big?"big":""}" src="${esc(url)}" alt="${esc(name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-grid'"><span class="fallback" style="display:none">${esc(initials)}</span></span>`;
 }
